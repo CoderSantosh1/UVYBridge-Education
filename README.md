@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Site content
+
+Edit the Ivybridge page copy, navigation, contact details, and image paths in [`data/category.json`](./data/category.json). The data shape is defined in [`types/category.ts`](./types/category.ts); the page components consume the typed data without changing their presentation.
+
 ## Getting Started
 
 First, run the development server:
