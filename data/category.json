@@ -347,11 +347,27 @@
   "footer": {
     "description": "A premier institution committed to excellence in education, holistic development, and a future-ready learning experience.",
     "socials": [
-      { "label": "Facebook", "href": "#", "icon": "facebook" },
-      { "label": "Instagram", "href": "#", "icon": "instagram" },
-      { "label": "YouTube", "href": "#", "icon": "youtube" },
-      { "label": "LinkedIn", "href": "#", "icon": "linkedin" }
-    ],
+  {
+    "label": "Facebook",
+    "href": "https://www.facebook.com/YOUR_PAGE",
+    "icon": "facebook"
+  },
+  {
+    "label": "Instagram",
+    "href": "https://www.instagram.com/YOUR_USERNAME/",
+    "icon": "instagram"
+  },
+  {
+    "label": "YouTube",
+    "href": "https://www.youtube.com/@YOUR_CHANNEL",
+    "icon": "youtube"
+  },
+  {
+    "label": "LinkedIn",
+    "href": "https://www.linkedin.com/in/YOUR_PROFILE/",
+    "icon": "linkedin"
+  }
+],
     "quickLinksTitle": "Quick Links",
     "linksLeft": [
       { "label": "Home", "href": "#home" },
