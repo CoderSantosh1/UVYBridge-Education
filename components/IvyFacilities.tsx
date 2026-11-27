@@ -100,16 +100,16 @@ export default function IvyFacilities() {
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[2.5vw]">
         {/* Heading */}
-        <div data-reveal="scale" className="ivy-reveal-scale flex flex-col items-center text-center">
+        <div data-reveal="scale" className="flex flex-col items-center text-center">
           <div className="flex items-center gap-4">
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
             <span className="flex items-center gap-3 text-[16px] font-medium text-[#7a0d1c] sm:text-[22px]">
               <span className="text-[#7a0d1c]">
                 <CapIcon />
               </span>
               {facilities.eyebrow}
             </span>
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
           </div>
 
           <h2 className="mt-2 font-serif text-[clamp(32px,4.4vw,66px)] font-semibold leading-[1.1] tracking-[-0.01em] text-[#1e1a1c]">
@@ -128,12 +128,12 @@ export default function IvyFacilities() {
             <article
               key={f.title}
               data-reveal="up"
-              className="ivy-reveal flex h-full items-center gap-3 rounded-[14px] border border-[#c27a88] bg-white px-3 py-4 shadow-[0_2px_8px_rgba(122,13,28,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#7a0d1c] hover:shadow-[0_12px_26px_rgba(122,13,28,0.14)] sm:gap-4 sm:px-5 sm:py-6 xl:gap-[0.8vw] xl:px-[1.1vw] xl:py-[1.4vw]"
+              className="group flex h-full items-center gap-3 rounded-[14px] border border-[#c27a88] bg-white px-3 py-4 shadow-[0_2px_8px_rgba(122,13,28,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#7a0d1c] hover:shadow-[0_12px_26px_rgba(122,13,28,0.14)] sm:gap-4 sm:px-5 sm:py-6 xl:gap-[0.8vw] xl:px-[1.1vw] xl:py-[1.4vw]"
             >
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[12px] bg-[#fdece8] text-[#7a0d1c] sm:h-[72px] sm:w-[72px] xl:h-[68px] xl:w-[68px]">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[12px] bg-[#fdece8] text-[#7a0d1c] transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-[#7a0d1c] group-hover:text-white sm:h-[72px] sm:w-[72px] xl:h-[68px] xl:w-[68px]">
                 {facilityIcons[f.icon]}
               </span>
-              <span aria-hidden="true" className="h-[72px] w-[3px] shrink-0 bg-[#e0a526] sm:h-[96px]" />
+              <span aria-hidden="true" className="ivy-line ivy-line-y h-[72px] w-[3px] shrink-0 bg-[#e0a526] sm:h-[96px]" />
               <div className="min-w-0 flex-1">
                 <h3 className="whitespace-nowrap font-serif text-[18px] font-bold leading-[1.15] text-[#7a0d1c] sm:text-[18px]">
                   {f.title}

@@ -7,6 +7,7 @@ import IvyTestimonials from "@/components/IvyTestimonials";
 import IvyGallery from "@/components/IvyGallery";
 import IvyFAQs from "@/components/IvyFAQs";
 import IvyContact from "@/components/IvyContact";
+import IvyPageEffects from "@/components/IvyPageEffects";
 export default function Home() {
   return (
    <>
@@ -18,6 +19,8 @@ export default function Home() {
    <IvyGallery />
    <IvyFAQs />
    <IvyContact />
+   {/* Last, so its effect runs after every section has hydrated */}
+   <IvyPageEffects />
    </>
   );
 }

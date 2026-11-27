@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import categoryData from "@/data";
 
 const PER_PAGE = 3;
+const AUTOPLAY_MS = 5000;
 
 function CapIcon() {
   return (
@@ -56,27 +57,57 @@ function QuoteMark() {
 
 export default function IvyTestimonials() {
   const [page, setPage] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const { testimonials, common } = categoryData;
   const pages = Array.from(
     { length: Math.ceil(testimonials.items.length / PER_PAGE) },
     (_, i) => testimonials.items.slice(i * PER_PAGE, i * PER_PAGE + PER_PAGE),
   );
+  const pageCount = pages.length;
+
+  // Autoplay only when motion is allowed and the section is on screen
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting && !reduceMotion),
+      { rootMargin: "-20% 0px -20% 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  const playing = inView && !paused && pageCount > 1;
+
+  // Restarts on every page change, so a manual dot click gets a full interval
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      if (document.hidden) return;
+      setPage((current) => (current + 1) % pageCount);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [playing, page, pageCount]);
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       className="relative isolate overflow-hidden bg-white py-12 sm:py-14 lg:py-[3.5vw]"
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[3vw]">
         {/* Heading */}
-        <div data-reveal="scale" className="ivy-reveal-scale flex flex-col items-center text-center">
+        <div data-reveal="scale" className="flex flex-col items-center text-center">
           <div className="flex items-center gap-4">
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
             <span className="flex items-center gap-3 text-[16px] font-medium text-[#7a0d1c] sm:text-[22px]">
               <CapIcon />
               {testimonials.eyebrow}
             </span>
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
           </div>
 
           <h2 className="mt-2 font-serif lg:text-[48px] text-[32px] font-semibold leading-[1.1] tracking-[-0.01em] text-[#1e1a1c]">
@@ -89,23 +120,30 @@ export default function IvyTestimonials() {
           </p>
         </div>
 
-        {/* Cards */}
+        {/* Cards (autoplay pauses on hover / keyboard focus) */}
         <div
           key={page}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+          aria-live={playing ? "off" : "polite"}
           className="mt-9 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[2.2vw]"
         >
           {pages[page]?.map((t) => (
             <article
               key={t.name}
               data-reveal="up"
-              className="ivy-reveal relative flex h-full flex-col rounded-[10px] border border-[#b5485a] bg-white px-6 pb-8 pt-6 shadow-[0_8px_24px_rgba(122,13,28,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(122,13,28,0.12)] lg:px-[1.9vw] lg:pt-[1.5vw]"
+              className="group relative flex h-full flex-col rounded-[10px] border border-[#b5485a] bg-white px-6 pb-8 pt-6 shadow-[0_8px_24px_rgba(122,13,28,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(122,13,28,0.12)] lg:px-[1.9vw] lg:pt-[1.5vw]"
             >
               <div className="flex items-start justify-between">
                 <Stars
                   rating={t.rating}
                   label={common.accessibility.ratingLabel.replace("{rating}", String(t.rating))}
                 />
-                <QuoteMark />
+                <span className="transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
+                  <QuoteMark />
+                </span>
               </div>
 
               <p className="mt-4 min-h-[6em] text-[16px] leading-[1.5] text-[#1e1a1c] sm:text-[clamp(16px,1.3vw,21px)]">
@@ -138,7 +176,7 @@ export default function IvyTestimonials() {
               {/* Bottom tab */}
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-1/2 h-[6px] w-[50%] -translate-x-1/2 rounded-t-[5px] bg-[#7a0d1c]"
+                className="absolute bottom-0 left-1/2 h-[6px] w-[50%] -translate-x-1/2 rounded-t-[5px] bg-[#7a0d1c] transition-all duration-300 group-hover:w-[70%]"
               />
             </article>
           ))}
@@ -154,10 +192,21 @@ export default function IvyTestimonials() {
               aria-selected={i === page}
               aria-label={common.accessibility.testimonialPageLabel.replace("{page}", String(i + 1))}
               onClick={() => setPage(i)}
-              className={`h-[11px] w-[11px] rounded-full transition-colors ${
-                i === page ? "bg-[#7a0d1c]" : "bg-[#d9d9de] hover:bg-[#b9b9c0]"
+              className={`relative h-[11px] overflow-hidden rounded-full transition-all duration-300 ${
+                i === page ? "w-[36px] bg-[#e7c9ce]" : "w-[11px] bg-[#d9d9de] hover:bg-[#b9b9c0]"
               }`}
-            />
+            >
+              {i === page && (
+                <span
+                  key={page}
+                  aria-hidden="true"
+                  className={`ivy-progress absolute inset-0 rounded-full bg-[#7a0d1c] ${
+                    playing ? "" : "ivy-progress-paused"
+                  }`}
+                  style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+                />
+              )}
+            </button>
           ))}
         </div>
       </div>

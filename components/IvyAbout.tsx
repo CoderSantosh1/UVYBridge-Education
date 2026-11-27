@@ -60,11 +60,12 @@ export default function IvyAbout() {
     >
       <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-[3.5vw] lg:px-[3vw]">
         {/* Left: two tall photos */}
-        <div data-reveal="left" className="ivy-reveal-left grid grid-cols-2 items-start gap-4 sm:gap-6 lg:gap-[2.2vw]">
+        <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:gap-[2.2vw]">
           {about.images.map((image, index) => (
           <div
             key={image.src}
-            className={`relative aspect-[3/5] w-full overflow-hidden ${
+            data-reveal="zoom"
+            className={`group relative aspect-[3/5] w-full overflow-hidden ${
               index === 0 ? "mt-3 lg:mt-[0.8vw]" : "lg:-mt-[0.8vw]"
             }`}
           >
@@ -73,17 +74,17 @@ export default function IvyAbout() {
               alt={image.alt}
               fill
               sizes="(max-width: 1024px) 45vw, 330px"
-              className="object-cover object-center"
+              className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
           </div>
           ))}
         </div>
 
         {/* Right: content */}
-        <div data-reveal="right" className="ivy-reveal-right flex flex-col items-start">
+        <div data-reveal="right" data-reveal-delay="150" className="flex flex-col items-start">
           <div className="flex items-center gap-3">
             <CapIcon />
-            <span aria-hidden="true" className="h-[16px] w-[2px] bg-[#e0a526]" />
+            <span aria-hidden="true" className="ivy-line ivy-line-y h-[16px] w-[2px] bg-[#e0a526]" />
             <span className="text-[15px] font-semibold text-[#7a4a45] sm:text-[18px]">
               {about.eyebrow}
             </span>
@@ -94,19 +95,21 @@ export default function IvyAbout() {
             <span className="text-[#8a0f26]">{about.titleAccent}</span>
           </h2>
 
-          <span className="mt-3 block h-[4px] w-[78px] rounded-full bg-[#e0a526]" />
+          <span className="ivy-line mt-3 block h-[4px] w-[78px] rounded-full bg-[#e0a526]" />
 
-          <div className="mt-7 max-w-[640px] space-y-5 text-[15px] leading-[1.65] text-[#1e1a1c] sm:text-[clamp(16px,1.25vw,19px)]">
+          <div className="ivy-stagger mt-7 max-w-[640px] space-y-5 text-[15px] leading-[1.65] text-[#1e1a1c] sm:text-[clamp(16px,1.25vw,19px)]">
             {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
 
-          <div className="mt-8 grid w-full max-w-[640px] gap-4 sm:grid-cols-2 sm:gap-[1.6vw]">
+          <div className="ivy-stagger mt-8 grid w-full max-w-[640px] gap-4 sm:grid-cols-2 sm:gap-[1.6vw]">
             {about.highlights.map((h) => (
               <div
                 key={h.titleLines.join(" ")}
-                className="flex items-center gap-5 border border-[#a8283a] bg-[#fdf1ee] px-6 py-5 sm:px-7 sm:py-6"
+                className="group flex items-center gap-5 border border-[#a8283a] bg-[#fdf1ee] px-6 py-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(122,13,28,0.14)] sm:px-7 sm:py-6"
               >
-                {highlightIcons[h.icon]}
+                <span className="transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                  {highlightIcons[h.icon]}
+                </span>
                 <span aria-hidden="true" className="h-[42px] w-[3px] shrink-0 bg-[#e0a526]" />
                 <p className="text-[22px] font-bold leading-[1.2] text-[#7a0d1c] sm:text-[18px]">
                   {h.titleLines[0]}

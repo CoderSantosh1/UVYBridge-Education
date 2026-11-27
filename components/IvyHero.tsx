@@ -72,18 +72,18 @@ export default function IvyHero() {
             <span className="text-[15px] font-medium sm:text-[17px]">
               {hero.eyebrow}
             </span>
-            <span className="hidden h-px w-[80px] bg-[#f2b632] sm:block" />
+            <span className="ivy-line hidden h-px w-[80px] bg-[#f2b632] sm:block" />
           </div>
 
           <h1 className="mt-6 font-serif lg:text-[48px] text-[36px] font-semibold leading-[1.1] tracking-[-0.01em] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.35)]">
             {hero.titleBefore}
-            <span className="block text-[#f5c777]">{hero.titleAccent}</span>
+            <span className="ivy-hero-accent block text-[#f5c777]">{hero.titleAccent}</span>
           </h1>
         </div>
 
         {/* Right: program links */}
-        <div data-reveal="right" className="ivy-reveal-right flex pt-[20px] lg:h-full lg:items-end lg:justify-end">
-          <div className="w-full max-w-[420px] mb-[35px] border-l border-white/60 pl-6 sm:pl-8 lg:mr-[-0.5vw]">
+        <div data-reveal="right" data-reveal-delay="350" className="flex pt-[20px] lg:h-full lg:items-end lg:justify-end">
+          <div className="ivy-stagger w-full max-w-[420px] mb-[35px] border-l border-white/60 pl-6 sm:pl-8 lg:mr-[-0.5vw]">
             {hero.programs.map((p, i) => (
               <div key={p.title}>
                 {i > 0 && (
@@ -98,8 +98,10 @@ export default function IvyHero() {
                     i === 0 ? "pb-6 pt-2" : "pt-6"
                   }`}
                 >
-                  {p.icon === "cap" ? <CapIcon /> : <RibbonIcon />}
-                  <span>
+                  <span className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
+                    {p.icon === "cap" ? <CapIcon /> : <RibbonIcon />}
+                  </span>
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
                     <span className="block text-[22px] font-semibold leading-tight transition-colors group-hover:text-[#f5c777] sm:text-[25px]">
                       {p.title}
                     </span>

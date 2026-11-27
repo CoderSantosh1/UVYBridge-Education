@@ -43,7 +43,7 @@ function Watermark() {
     <svg
       aria-hidden="true"
       viewBox="0 0 120 100"
-      className="pointer-events-none absolute -right-2 top-0 hidden h-[100px] w-[120px] text-[#f1ddd9] sm:block"
+      className="ivy-float pointer-events-none absolute -right-2 top-0 hidden h-[100px] w-[120px] text-[#f1ddd9] sm:block"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -69,9 +69,9 @@ export default function IvyFAQs() {
     >
       <div className="mx-auto grid max-w-[1600px] items-start gap-10 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.35fr] lg:gap-[3.5vw] lg:px-[2.5vw]">
         {/* Left */}
-        <div data-reveal="left" className="ivy-reveal-left flex flex-col items-start">
+        <div data-reveal="left" className="flex flex-col items-start">
           <div className="flex items-center gap-4 lg:pl-[1vw]">
-            <span className="hidden h-px w-[52px] bg-[#e0a526] sm:block" />
+            <span className="ivy-line hidden h-px w-[52px] bg-[#e0a526] sm:block" />
             <span className="flex items-center gap-3 text-[18px] font-semibold text-[#7a0d1c] sm:text-[22px]">
               <SpeechQuestionIcon />
               {faqs.eyebrow}
@@ -92,26 +92,26 @@ export default function IvyFAQs() {
 
           <div className="relative mt-6 w-full max-w-[520px] lg:mt-5">
             <Watermark />
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] sm:w-[88%]">
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[8px] sm:w-[88%]">
               <Image
                 src={faqs.image}
                 alt={faqs.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 90vw, 480px"
-                className="object-cover object-center"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
             </div>
           </div>
         </div>
 
         {/* Right: accordion */}
-        <div data-reveal="right" className="ivy-reveal-right flex flex-col gap-4 lg:pt-[0.4vw]">
+        <div data-reveal="right" data-reveal-delay="150" className="ivy-stagger flex flex-col gap-4 lg:pt-[0.4vw]">
           {faqs.items.map((faq, i) => {
             const isOpen = openIndex === i;
             return (
               <div
                 key={faq.question}
-                className={`overflow-hidden rounded-[8px] ${
+                className={`overflow-hidden rounded-[8px] transition-shadow duration-300 ${
                   isOpen
                     ? "bg-[#f1f1f2] shadow-[0_4px_14px_rgba(0,0,0,0.08)]"
                     : "border border-[#b5485a] bg-white"
@@ -132,8 +132,7 @@ export default function IvyFAQs() {
                     {faq.question}
                   </span>
                   <Chevron
-                    up={isOpen}
-                    className={`h-6 w-6 shrink-0 ${isOpen ? "text-white" : "text-[#8a0f26]"}`}
+                    className={`h-6 w-6 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-white" : "text-[#8a0f26]"}`}
                   />
                 </button>
 
@@ -144,7 +143,7 @@ export default function IvyFAQs() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 py-5 text-[14px] leading-[1.7] text-[#3a3d4a] sm:px-7 sm:text-[clamp(15px,1.15vw,18px)]">
+                    <p key={String(isOpen)} className={`${isOpen ? "ivy-faq-answer " : ""}px-5 py-5 text-[14px] leading-[1.7] text-[#3a3d4a] sm:px-7 sm:text-[clamp(15px,1.15vw,18px)]`}>
                       {faq.answer}
                     </p>
                   </div>

@@ -63,7 +63,7 @@ export default function IvyNavbar() {
   return (
     <>
     <header
-      className={`fixed left-0 top-0 z-50 w-full bg-white transition-shadow ${
+      className={`ivy-nav-enter fixed left-0 top-0 z-50 w-full bg-white transition-shadow ${
         scrolled ? "shadow-[0_6px_20px_rgba(0,0,0,0.1)]" : ""
       }`}
     >
@@ -86,7 +86,7 @@ export default function IvyNavbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label={common.navigationLabels.main} className="hidden items-center xl:flex">
+        <nav aria-label={common.navigationLabels.main} className="ivy-nav-links ivy-stagger hidden items-center xl:flex">
           {navLinks.map((link, i) => {
             const isActive = active === link.id;
             return (
@@ -107,7 +107,7 @@ export default function IvyNavbar() {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className={`absolute -bottom-[14px] h-[3px] rounded-full bg-[#e0a526] ${
+                    className={`ivy-nav-underline absolute -bottom-[14px] h-[3px] rounded-full bg-[#e0a526] ${
                       i > 0 ? "left-[1.1vw] right-[1.1vw] 2xl:left-6 2xl:right-6" : "inset-x-0"
                     }`}
                   />
@@ -122,7 +122,7 @@ export default function IvyNavbar() {
           href="#contact"
           onClick={() => setActive("contact")}
           aria-current={active === "contact" ? "location" : undefined}
-          className={`hidden shrink-0 items-center gap-3 rounded-full bg-[#7a0d12] px-8 py-3 text-[18px] font-semibold text-white shadow-[6px_0_0_0_#e0a526] transition hover:bg-[#620a0e] xl:inline-flex ${
+          className={`ivy-cta-pulse hidden shrink-0 items-center gap-3 rounded-full bg-[#7a0d12] px-8 py-3 text-[18px] font-semibold text-white shadow-[6px_0_0_0_#e0a526] transition hover:-translate-y-0.5 hover:bg-[#620a0e] xl:inline-flex ${
             active === "contact" ? "ring-2 ring-[#e0a526] ring-offset-2" : ""
           }`}
         >

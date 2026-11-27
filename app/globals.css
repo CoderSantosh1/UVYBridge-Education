@@ -66,4 +66,172 @@ body {
   }
 }
 
+/* ===================================================================
+   Scroll-reveal animation system
+   `html.ivy-anim` is set by an inline script before first paint (only
+   when the visitor has not asked for reduced motion), so content stays
+   visible if JS is off. IvyPageEffects adds `.is-visible` on scroll.
+   =================================================================== */
+:root {
+  --ivy-ease: cubic-bezier(.22, 1, .36, 1);
+}
 
+.ivy-anim [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+
+.ivy-anim [data-reveal].is-visible {
+  animation: ivyRevealUp 800ms var(--ivy-ease) var(--ivy-delay, 0ms) both;
+}
+.ivy-anim [data-reveal="left"].is-visible { animation-name: ivyRevealLeft; }
+.ivy-anim [data-reveal="right"].is-visible { animation-name: ivyRevealRight; }
+.ivy-anim [data-reveal="scale"].is-visible { animation-name: ivyRevealScale; }
+.ivy-anim [data-reveal="fade"].is-visible { animation-name: ivyFadeIn; }
+.ivy-anim [data-reveal="zoom"].is-visible { animation-name: ivyRevealZoom; animation-duration: 1000ms; }
+
+/* Children of `.ivy-stagger` cascade in after their revealed ancestor */
+.ivy-anim .is-visible .ivy-stagger > * {
+  animation: ivyRevealUp 650ms var(--ivy-ease) both;
+  animation-delay: calc(var(--ivy-delay, 0ms) + 220ms + var(--ivy-si, 0) * 80ms);
+}
+.ivy-stagger > :nth-child(2) { --ivy-si: 1; }
+.ivy-stagger > :nth-child(3) { --ivy-si: 2; }
+.ivy-stagger > :nth-child(4) { --ivy-si: 3; }
+.ivy-stagger > :nth-child(5) { --ivy-si: 4; }
+.ivy-stagger > :nth-child(6) { --ivy-si: 5; }
+.ivy-stagger > :nth-child(7) { --ivy-si: 6; }
+.ivy-stagger > :nth-child(8) { --ivy-si: 7; }
+.ivy-stagger > :nth-child(n+9) { --ivy-si: 8; }
+
+/* Gold accent bars draw themselves in */
+.ivy-anim .is-visible .ivy-line,
+.ivy-anim .ivy-hero-title .ivy-line {
+  animation: ivyLineGrow 900ms var(--ivy-ease) calc(var(--ivy-delay, 0ms) + 350ms) both;
+}
+.ivy-anim .is-visible .ivy-line-center { transform-origin: center; }
+.ivy-anim .is-visible .ivy-line-y {
+  animation-name: ivyLineGrowY;
+  transform-origin: top;
+}
+.ivy-line { transform-origin: left; }
+
+/* Hero entrance (above the fold, runs on load) */
+.ivy-anim .ivy-hero-title > * {
+  animation: ivyRevealUp 900ms var(--ivy-ease) both;
+}
+.ivy-anim .ivy-hero-title > :nth-child(1) { animation-delay: 150ms; }
+.ivy-anim .ivy-hero-title > :nth-child(2) { animation-delay: 320ms; }
+.ivy-anim .ivy-hero-title > :nth-child(3) { animation-delay: 480ms; }
+.ivy-hero-accent {
+  background: linear-gradient(90deg, #f5c777 0%, #fff1cc 45%, #f5c777 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ivyShimmer 6s linear 1.4s infinite;
+}
+
+/* Navbar */
+.ivy-anim .ivy-nav-enter {
+  animation: ivyNavDown 700ms var(--ivy-ease) both;
+}
+.ivy-anim .ivy-nav-links > * {
+  animation: ivyFadeDown 600ms var(--ivy-ease) both;
+  animation-delay: calc(250ms + var(--ivy-si, 0) * 60ms);
+}
+.ivy-nav-underline {
+  animation: ivyLineGrow 350ms var(--ivy-ease) both;
+  transform-origin: center;
+}
+.ivy-cta-pulse {
+  position: relative;
+}
+.ivy-cta-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(224, 165, 38, .55);
+  animation: ivyPulse 2.6s ease-out 1.5s infinite;
+  pointer-events: none;
+}
+
+/* Gentle ambient motion */
+.ivy-float { animation: ivyFloat 7s ease-in-out infinite; }
+.ivy-float-slow { animation: ivyFloat 10s ease-in-out -3s infinite; }
+.ivy-spin-slow { animation: ivySpin 40s linear infinite; }
+
+/* Testimonial autoplay progress (fills the active dot) */
+.ivy-progress {
+  transform-origin: left;
+  animation: ivyLineGrow linear both;
+}
+.ivy-progress-paused {
+  animation-play-state: paused;
+}
+
+/* FAQ answer text slides in when opened */
+.ivy-faq-answer {
+  animation: ivyFadeDown 380ms var(--ivy-ease) both;
+}
+
+@keyframes ivyRevealUp {
+  from { opacity: 0; transform: translate3d(0, 34px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ivyRevealLeft {
+  from { opacity: 0; transform: translate3d(-48px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ivyRevealRight {
+  from { opacity: 0; transform: translate3d(48px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ivyRevealScale {
+  from { opacity: 0; transform: scale(.92) translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ivyRevealZoom {
+  from { opacity: 0; clip-path: inset(12% 12% 12% 12% round 10px); transform: scale(1.06); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 0); transform: none; }
+}
+@keyframes ivyLineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes ivyLineGrowY {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ivyNavDown {
+  from { opacity: 0; transform: translate3d(0, -100%, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ivyFadeDown {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ivyShimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+@keyframes ivyPulse {
+  0% { box-shadow: 0 0 0 0 rgba(224, 165, 38, .55); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(224, 165, 38, 0); }
+}
+@keyframes ivyFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -18px, 0); }
+}
+@keyframes ivySpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+  .ivy-hero-accent { color: #f5c777; background: none; }
+  .ivy-progress { transform: none; }
+}

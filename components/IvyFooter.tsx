@@ -54,7 +54,7 @@ function Heading({ children }: { children: ReactNode }) {
       <h3 className="font-serif text-[26px] font-bold leading-none text-[#1e1a1c] sm:text-[32px]">
         {children}
       </h3>
-      <span className="mt-3 block h-[3px] w-[52px] rounded-full bg-[#e0a526]" />
+      <span className="ivy-line mt-3 block h-[3px] w-[52px] rounded-full bg-[#e0a526]" />
     </div>
   );
 }
@@ -64,9 +64,9 @@ function FooterLink({ label, href }: { label: string; href: string }) {
     <li>
       <Link
         href={href}
-        className="flex items-center gap-3 text-[16px] text-[#1e1a1c] transition-colors hover:text-[#7a0d1c] sm:text-[18px]"
+        className="group flex items-center gap-3 text-[16px] text-[#1e1a1c] transition-colors hover:text-[#7a0d1c] sm:text-[18px]"
       >
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-[#7a0d1c]" fill="none">
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-[#7a0d1c] transition-transform duration-300 group-hover:translate-x-1" fill="none">
           <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {label}
@@ -83,7 +83,7 @@ export default function IvyFooter() {
       <div className="mx-auto max-w-[1600px] px-5 pb-10 pt-12 sm:px-8 lg:px-[3vw] lg:pt-[4.5vw]">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr_0.9fr] lg:gap-0">
           {/* Brand */}
-          <div data-reveal="left" className="ivy-reveal-left lg:pr-[3vw]">
+          <div data-reveal="up" className="lg:pr-[3vw]">
             <Link href="#home" aria-label={common.accessibility.brandLabel} className="inline-block">
               <Image
                 src={common.site.logo}
@@ -98,13 +98,13 @@ export default function IvyFooter() {
               {footer.description}
             </p>
 
-            <div className="mt-6 flex items-center gap-4">
+            <div className="ivy-stagger mt-6 flex items-center gap-4">
               {footer.socials.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="grid h-[44px] w-[44px] place-items-center rounded-full border border-[#7a0d1c] text-[#7a0d1c] transition hover:bg-[#7a0d1c] hover:text-white"
+                  className="grid h-[44px] w-[44px] place-items-center rounded-full border border-[#7a0d1c] text-[#7a0d1c] transition duration-300 hover:-translate-y-1 hover:bg-[#7a0d1c] hover:text-white hover:shadow-[0_8px_18px_rgba(122,13,28,0.25)]"
                 >
                   {socialIcons[s.icon]}
                 </a>
@@ -113,7 +113,7 @@ export default function IvyFooter() {
           </div>
 
           {/* Quick links */}
-          <div data-reveal="up" className="ivy-reveal lg:border-l lg:border-[#d9d4d4] lg:px-[3vw]">
+          <div data-reveal="up" className="lg:border-l lg:border-[#d9d4d4] lg:px-[3vw]">
             <Heading>{footer.quickLinksTitle}</Heading>
             <div className="mt-6 grid grid-cols-2 gap-x-6">
               <ul className="space-y-[18px]">
@@ -130,9 +130,9 @@ export default function IvyFooter() {
           </div>
 
           {/* Contact info */}
-          <div data-reveal="right" className="ivy-reveal-right lg:border-l lg:border-[#d9d4d4] lg:pl-[3vw]">
+          <div data-reveal="up" className="lg:border-l lg:border-[#d9d4d4] lg:pl-[3vw]">
             <Heading>{footer.contactTitle}</Heading>
-            <ul className="mt-6 space-y-5">
+            <ul className="ivy-stagger mt-6 space-y-5">
               {footer.contacts.map((c) => {
                 const text = (
                   <span className="text-[16px] leading-[1.55] text-[#1e1a1c] sm:text-[18px]">

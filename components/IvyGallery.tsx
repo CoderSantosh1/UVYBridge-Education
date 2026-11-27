@@ -77,14 +77,14 @@ export default function IvyGallery() {
       >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[2.5vw]">
         {/* Heading */}
-        <div data-reveal="scale" className="ivy-reveal-scale flex flex-col items-center text-center">
+        <div data-reveal="scale" className="flex flex-col items-center text-center">
           <div className="flex items-center gap-4">
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
             <span className="flex items-center gap-3 text-[16px] font-medium text-[#7a0d1c] sm:text-[22px]">
               <GalleryIcon />
               {gallery.eyebrow}
             </span>
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
           </div>
 
           <h2 className="mt-2 font-serif lg:text-[48px] text-[32px] font-semibold leading-[1.1] tracking-[-0.01em] text-[#1e1a1c]">
@@ -104,8 +104,8 @@ export default function IvyGallery() {
               type="button"
               onClick={() => setActivePhoto(photos.indexOf(photo))}
               aria-label={common.accessibility.galleryImageLabel.replace("{alt}", photo.alt)}
-              data-reveal="scale"
-              className={`ivy-reveal-scale group relative block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#f1ecec] text-left focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#e0a526] ${
+              data-reveal="zoom"
+              className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#f1ecec] text-left focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#e0a526] ${
                 photo.featured
                   ? "col-span-2 aspect-[16/10] lg:row-span-2 lg:aspect-auto"
                   : "aspect-[4/3] lg:aspect-auto"
@@ -120,8 +120,12 @@ export default function IvyGallery() {
                     ? "(max-width: 1024px) 100vw, 50vw"
                     : "(max-width: 1024px) 50vw, 25vw"
                 }
-                className="pointer-events-none object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                className="pointer-events-none object-cover object-center transition-transform duration-700 group-hover:scale-110"
               />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#7a0d1c]/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 grid h-10 w-10 translate-y-3 place-items-center rounded-full bg-white/90 text-[#7a0d1c] opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5M11 8v6M8 11h6" /></svg>
+              </span>
             </button>
           ))}
         </div>

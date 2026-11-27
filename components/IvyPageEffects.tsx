@@ -2,84 +2,74 @@
 
 import { useEffect } from "react";
 
+/**
+ * Drives the scroll-reveal animations defined in globals.css.
+ * Any element with `data-reveal` ("up" | "left" | "right" | "scale" | "fade" | "zoom")
+ * gets `.is-visible` once it scrolls into view. Siblings that reveal together
+ * are staggered automatically; `data-reveal-delay="200"` adds an explicit delay.
+ */
 export default function IvyPageEffects() {
   useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const root = document.documentElement;
+    if (!root.classList.contains("ivy-anim")) return;
+    root.classList.add("ivy-ready");
 
-    const observedElements = new WeakSet<Element>();
-    const revealDelays = new WeakMap<Element, number>();
-    let observer: IntersectionObserver | undefined;
-
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const element = entry.target as HTMLElement;
-              const direction = element.dataset.reveal;
-              const initialTransform =
-                direction === "left"
-                  ? "translateX(-32px)"
-                  : direction === "right"
-                    ? "translateX(32px)"
-                    : direction === "scale"
-                      ? "scale(.96)"
-                      : "translateY(28px)";
-
-              element.animate(
-                [
-                  { opacity: 0, transform: initialTransform },
-                  { opacity: 1, transform: "none" },
-                ],
-                {
-                  duration: 700,
-                  delay: revealDelays.get(element) ?? 0,
-                  easing: "cubic-bezier(.22, 1, .36, 1)",
-                },
-              );
-              observer?.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-      );
+    if (!("IntersectionObserver" in window)) {
+      root.classList.remove("ivy-anim");
+      return;
     }
 
-    const revealElement = (element: HTMLElement, index: number) => {
-      if (observedElements.has(element)) return;
-      observedElements.add(element);
+    const seen = new WeakSet<Element>();
 
-      if (observer) {
-        revealDelays.set(element, (index % 4) * 70);
-        observer.observe(element);
-      }
+    const delayFor = (element: HTMLElement) => {
+      const explicit = Number(element.dataset.revealDelay ?? 0);
+      const parent = element.parentElement;
+      if (!parent) return explicit;
+      const siblings = Array.from(parent.children).filter((child) =>
+        child.hasAttribute("data-reveal"),
+      );
+      const index = siblings.indexOf(element);
+      return explicit + Math.min(Math.max(index, 0), 6) * 110;
     };
 
-    const observeRevealElements = (root: ParentNode) => {
-      if (root instanceof HTMLElement && root.matches("[data-reveal]")) {
-        revealElement(root, 0);
-      }
-
-      root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element, index) => {
-        revealElement(element, index);
-      });
-    };
-
-    observeRevealElements(document);
-
-    const mutations = new MutationObserver((records) => {
-      records.forEach((record) => {
-        record.addedNodes.forEach((node) => {
-          if (node instanceof HTMLElement) observeRevealElements(node);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const element = entry.target as HTMLElement;
+          element.style.setProperty("--ivy-delay", `${delayFor(element)}ms`);
+          element.classList.add("is-visible");
+          observer.unobserve(element);
         });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    const observe = (scope: ParentNode) => {
+      const elements: HTMLElement[] = [];
+      if (scope instanceof HTMLElement && scope.matches("[data-reveal]")) elements.push(scope);
+      scope.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => elements.push(el));
+      elements.forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        observer.observe(el);
       });
+    };
+
+    observe(document);
+
+    // Pick up elements rendered later (testimonial pages, submitted form, etc.)
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) =>
+        record.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement) observe(node);
+        }),
+      );
     });
     mutations.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      observer?.disconnect();
+      observer.disconnect();
       mutations.disconnect();
     };
   }, []);

@@ -95,17 +95,17 @@ export default function IvyAcademics() {
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[3vw]">
         {/* Heading */}
-        <div data-reveal="scale" className="ivy-reveal-scale flex flex-col items-center text-center">
+        <div data-reveal="scale" className="flex flex-col items-center text-center">
           <div className="flex items-center gap-4">
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
             <span className="flex items-center gap-3 text-[16px] font-medium text-[#7a0d1c] sm:text-[20px]">
               <CapIcon className="h-[36px] w-[36px]" />
               {academics.eyebrow}
             </span>
-            <span className="hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
+            <span className="ivy-line ivy-line-center hidden h-px w-[56px] bg-[#f0d28a] sm:block lg:w-[80px]" />
           </div>
 
-          <h2 className="mt-2 font-serif lg;text-[48px] text-[30px] font-semibold leading-[1.1] tracking-[-0.01em] text-[#1e1a1c]">
+          <h2 className="mt-2 font-serif lg:text-[48px] text-[30px] font-semibold leading-[1.1] tracking-[-0.01em] text-[#1e1a1c]">
             {academics.titlePrefix}{" "}
             <span className="text-[#8a0f26]">{academics.titleAccent}</span>
           </h2>
@@ -123,7 +123,7 @@ export default function IvyAcademics() {
               <article
                 key={col.title}
                 data-reveal="up"
-                className={`ivy-reveal relative flex flex-col px-5 pb-8 pt-[1.6vw] shadow-[0_14px_34px_rgba(90,10,25,0.12)] sm:px-6 lg:px-[1.6vw] ${
+                className={`group relative flex flex-col transition-shadow duration-300 hover:shadow-[0_22px_44px_rgba(90,10,25,0.2)] px-5 pb-8 pt-[1.6vw] shadow-[0_14px_34px_rgba(90,10,25,0.12)] sm:px-6 lg:px-[1.6vw] ${
                   f
                     ? "bg-[#7a0d1c] text-white lg:-my-1"
                     : "border border-[#a8283a] bg-[#fdfbfb] text-[#1e1a1c]"
@@ -132,15 +132,15 @@ export default function IvyAcademics() {
                 {/* Header */}
                 <div className="flex min-w-0 items-center gap-3 sm:gap-5">
                   {f ? (
-                    <span className="grid h-14 w-14 shrink-0 place-items-center sm:h-20 sm:w-20">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
                       <ProgramIcon name={col.icon} />
                     </span>
                   ) : (
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[14px] bg-[#fdeceb] text-[#7a0d1c] sm:h-20 sm:w-20">
-                      {col.icon}
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[14px] bg-[#fdeceb] text-[#7a0d1c] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 sm:h-20 sm:w-20">
+                      <ProgramIcon name={col.icon} />
                     </span>
                   )}
-                  <span aria-hidden="true" className="h-12 w-[3px] shrink-0 bg-[#e0a526] sm:h-16" />
+                  <span aria-hidden="true" className="ivy-line ivy-line-y h-12 w-[3px] shrink-0 bg-[#e0a526] sm:h-16" />
                   <div className="min-w-0 flex-1">
                     <h3
                       className={`font-serif text-[clamp(20px,2.3vw,34px)] font-bold leading-[1.1] sm:text-[clamp(24px,2.3vw,34px)] ${
@@ -160,7 +160,7 @@ export default function IvyAcademics() {
                 </div>
 
                 {/* Programs */}
-                <ul className="mt-7 space-y-3.5">
+                <ul className="ivy-stagger mt-7 space-y-3.5">
                   {col.programs.map((program, i) => (
                     <li key={`${program}-${i}`}>
                       <Link
@@ -185,7 +185,7 @@ export default function IvyAcademics() {
                 {/* Bottom tab */}
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-0 left-1/2 h-[6px] w-[34%] -translate-x-1/2 rounded-t-[4px] ${
+                  className={`absolute bottom-0 left-1/2 h-[6px] w-[34%] -translate-x-1/2 rounded-t-[4px] transition-all duration-300 group-hover:w-[50%] ${
                     f ? "bg-[#f2b632]" : "bg-[#7a0d1c]"
                   }`}
                 />
