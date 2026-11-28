@@ -3,9 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import categoryData from "@/data";
+import { site } from "@/data";
+import type { IvybridgeBrandData, IvybridgeHeaderData } from "@/data";
 
-const navLinks = categoryData.common.navigation;
+const brand: IvybridgeBrandData = site.brand;
+const header: IvybridgeHeaderData = site.navbar;
+const navLinks = header.navItems;
 
 function PhoneIcon() {
   return (
@@ -19,7 +22,6 @@ export default function IvyNavbar() {
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { common } = categoryData;
 
   // Soft shadow after scrolling
   useEffect(() => {
@@ -72,12 +74,12 @@ export default function IvyNavbar() {
         <Link
           href="#home"
           onClick={() => setActive("home")}
-          aria-label={common.accessibility.brandLabel}
+          aria-label={brand.logo.alt}
           className="flex shrink-0 items-center"
         >
           <Image
-            src={common.site.logo}
-            alt={common.accessibility.brandLabel}
+            src={brand.logo.src}
+            alt={brand.logo.alt}
             width={280}
             height={80}
             priority
@@ -86,7 +88,7 @@ export default function IvyNavbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label={common.navigationLabels.main} className="ivy-nav-links ivy-stagger hidden items-center xl:flex">
+        <nav aria-label={header.navLabels.main} className="ivy-nav-links ivy-stagger hidden items-center xl:flex">
           {navLinks.map((link, i) => {
             const isActive = active === link.id;
             return (
@@ -119,7 +121,7 @@ export default function IvyNavbar() {
 
         {/* CTA */}
         <Link
-          href="#contact"
+          href={header.cta.href}
           onClick={() => setActive("contact")}
           aria-current={active === "contact" ? "location" : undefined}
           className={`ivy-cta-pulse hidden shrink-0 items-center gap-3 rounded-full bg-[#7a0d12] px-8 py-3 text-[18px] font-semibold text-white shadow-[6px_0_0_0_#e0a526] transition hover:-translate-y-0.5 hover:bg-[#620a0e] xl:inline-flex ${
@@ -127,7 +129,7 @@ export default function IvyNavbar() {
           }`}
         >
           <PhoneIcon />
-          {common.site.contactButtonLabel}
+          {header.cta.label}
         </Link>
 
         {/* Mobile menu button */}
@@ -136,7 +138,7 @@ export default function IvyNavbar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="ivy-mobile-menu"
-          aria-label={open ? common.accessibility.closeMenu : common.accessibility.openMenu}
+          aria-label={open ? header.menuLabels.close : header.menuLabels.open}
           className="grid h-11 w-11 place-items-center rounded-md border border-[#7a0d12]/30 text-[#7a0d12] xl:hidden"
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none">
@@ -157,7 +159,7 @@ export default function IvyNavbar() {
         }`}
       >
         <div className="overflow-hidden">
-          <nav aria-label={common.navigationLabels.mobile} className="flex flex-col px-5 py-4 sm:px-8">
+          <nav aria-label={header.navLabels.mobile} className="flex flex-col px-5 py-4 sm:px-8">
             {navLinks.map((link) => {
               const isActive = active === link.id;
               return (
@@ -181,7 +183,7 @@ export default function IvyNavbar() {
             })}
 
             <Link
-              href="#contact"
+              href={header.cta.href}
               onClick={() => {
                 setActive("contact");
                 setOpen(false);
@@ -192,7 +194,7 @@ export default function IvyNavbar() {
               }`}
             >
               <PhoneIcon />
-              {common.site.contactButtonLabel}
+              {header.cta.label}
             </Link>
           </nav>
         </div>

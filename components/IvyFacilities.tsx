@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import categoryData from "@/data";
-import type { FacilityIcon } from "@/types/category";
+import { site } from "@/data";
+import type { IvybridgeFacilitiesData } from "@/data";
+import type { FacilityIcon } from "@/types/ivybridge";
 
 const iconProps = {
   viewBox: "0 0 48 48",
@@ -91,7 +92,7 @@ function CapIcon() {
 }
 
 export default function IvyFacilities() {
-  const { facilities } = categoryData;
+  const facilities: IvybridgeFacilitiesData = site.facilities;
 
   return (
     <section
@@ -126,12 +127,12 @@ export default function IvyFacilities() {
         <div className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-[1.2vw]">
           {facilities.items.map((f) => (
             <article
-              key={f.title}
+              key={f.id}
               data-reveal="up"
               className="group flex h-full items-center gap-3 rounded-[14px] border border-[#c27a88] bg-white px-3 py-4 shadow-[0_2px_8px_rgba(122,13,28,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#7a0d1c] hover:shadow-[0_12px_26px_rgba(122,13,28,0.14)] sm:gap-4 sm:px-5 sm:py-6 xl:gap-[0.8vw] xl:px-[1.1vw] xl:py-[1.4vw]"
             >
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[12px] bg-[#fdece8] text-[#7a0d1c] transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-[#7a0d1c] group-hover:text-white sm:h-[72px] sm:w-[72px] xl:h-[68px] xl:w-[68px]">
-                {facilityIcons[f.icon]}
+                {facilityIcons[f.icon as FacilityIcon]}
               </span>
               <span aria-hidden="true" className="ivy-line ivy-line-y h-[72px] w-[3px] shrink-0 bg-[#e0a526] sm:h-[96px]" />
               <div className="min-w-0 flex-1">

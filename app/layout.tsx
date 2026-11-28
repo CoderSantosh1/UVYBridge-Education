@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/IvyNavbar";
 import IvyFooter from "@/components/IvyFooter";
-import categoryData from "@/data";
+import { site } from "@/data";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: categoryData.common.site.metadataTitle,
-  description: categoryData.common.site.metadataDescription,
+  title: site.brand.metadata.title,
+  description: site.brand.metadata.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

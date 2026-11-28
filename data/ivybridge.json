@@ -1,0 +1,628 @@
+{
+  "IvybridgeEducation": {
+    "templateComponents": [
+      "template-1"
+    ],
+    "sections": {
+      "Brand": {
+        "variants": {
+          "IvybridgeBrand1": {
+            "name": "IVYBRIDGE EDUCATION",
+            "logo": {
+              "src": "/images/logo.png",
+              "alt": "IvyBridge - Education / School / University"
+            },
+            "metadata": {
+              "title": "IVYBRIDGE EDUCATION",
+              "description": "IVYBRIDGE EDUCATION"
+            }
+          }
+        }
+      },
+      "Header": {
+        "variants": {
+          "IvybridgeHeader1": {
+            "navItems": [
+              {
+                "id": "home",
+                "label": "Home",
+                "href": "#home"
+              },
+              {
+                "id": "about",
+                "label": "About Us",
+                "href": "#about"
+              },
+              {
+                "id": "academics",
+                "label": "Academics",
+                "href": "#academics"
+              },
+              {
+                "id": "facilities",
+                "label": "Our Facilities",
+                "href": "#facilities"
+              },
+              {
+                "id": "testimonials",
+                "label": "Testimonials",
+                "href": "#testimonials"
+              },
+              {
+                "id": "gallery",
+                "label": "Gallery",
+                "href": "#gallery"
+              },
+              {
+                "id": "faqs",
+                "label": "FAQs",
+                "href": "#faqs"
+              }
+            ],
+            "navLabels": {
+              "main": "Main",
+              "mobile": "Mobile"
+            },
+            "cta": {
+              "label": "Contact Us",
+              "href": "#contact"
+            },
+            "menuLabels": {
+              "open": "Open menu",
+              "close": "Close menu"
+            }
+          }
+        }
+      },
+      "Hero": {
+        "variants": {
+          "IvybridgeHero1": {
+            "eyebrow": "Knowledge Meets Innovation",
+            "titleBefore": "Unleashing Potential",
+            "titleAccent": "Fostering Excellence",
+            "image": "/images/ivy-hero-bg.webp",
+            "imageAlt": "Smiling graduates in caps and gowns in front of the university",
+            "programs": [
+              {
+                "id": "1",
+                "title": "Undergraduate",
+                "description": "Browse the undergraduate degrees",
+                "href": "#academics",
+                "icon": "cap"
+              },
+              {
+                "id": "2",
+                "title": "Graduate",
+                "description": "Browse the graduate degrees",
+                "href": "#academics",
+                "icon": "ribbon"
+              }
+            ]
+          }
+        }
+      },
+      "AboutSection": {
+        "variants": {
+          "IvybridgeAbout1": {
+            "eyebrow": "Excellence in Education",
+            "titlePrefix": "About",
+            "titleAccent": "IVYBRIDGE",
+            "images": [
+              {
+                "id": "1",
+                "src": "/images/ivy-about-1.webp",
+                "alt": "Historic red-brick university building with green lawn"
+              },
+              {
+                "id": "2",
+                "src": "/images/ivy-about-2.webp",
+                "alt": "Three smiling students walking on campus"
+              }
+            ],
+            "paragraphs": [
+              "IVYBRIDGE is a premier educational institution committed to academic excellence, holistic development, and creating future-ready global citizens.",
+              "We provide a dynamic learning environment, experienced faculty, and industry-aligned programs that empower students to turn their aspirations into meaningful careers."
+            ],
+            "highlights": [
+              {
+                "id": "1",
+                "titleLines": [
+                  "Our",
+                  "Mission"
+                ],
+                "icon": "mission"
+              },
+              {
+                "id": "2",
+                "titleLines": [
+                  "Our",
+                  "Vision"
+                ],
+                "icon": "vision"
+              }
+            ]
+          }
+        }
+      },
+      "Academics": {
+        "variants": {
+          "IvybridgeAcademics1": {
+            "eyebrow": "Explore Our Academics",
+            "titlePrefix": "Academics",
+            "titleAccent": "& Programs",
+            "description": "A wide range of academic programs designed to build knowledge, skills, and future-ready careers.",
+            "columns": [
+              {
+                "id": "1",
+                "title": "Undergraduate",
+                "description": "Build a strong academic foundation for a successful career.",
+                "icon": "cap",
+                "programs": [
+                  "Anthropology",
+                  "Applied Mathematics",
+                  "Biomedical Engineering",
+                  "Astrophysics"
+                ],
+                "featured": false
+              },
+              {
+                "id": "2",
+                "title": "Graduate",
+                "description": "Advance your knowledge and specialize in your chosen field.",
+                "featured": true,
+                "icon": "laurelBook",
+                "programs": [
+                  "Applied Computation",
+                  "Applied Mathematics",
+                  "Applied Computation",
+                  "Architecture"
+                ]
+              },
+              {
+                "id": "3",
+                "title": "Lifelong Learning",
+                "description": "Flexible learning opportunities for continuous growth.",
+                "icon": "books",
+                "programs": [
+                  "Personal Development",
+                  "Arts and Humanities",
+                  "Health and Wellness",
+                  "Social Sciences"
+                ],
+                "featured": false
+              }
+            ]
+          }
+        }
+      },
+      "Facilities": {
+        "variants": {
+          "IvybridgeFacilities1": {
+            "eyebrow": "Our Facilities",
+            "titlePrefix": "World-Class Campus",
+            "titleAccent": "Facilities",
+            "description": "A modern, secure, and student-friendly campus designed to support learning, innovation, and holistic development.",
+            "items": [
+              {
+                "id": "1",
+                "title": "Library",
+                "description": "A vast collection of books, journals, and digital resources.",
+                "icon": "library"
+              },
+              {
+                "id": "2",
+                "title": "Modern Labs",
+                "description": "Well-equipped labs for practical and research learning.",
+                "icon": "labs"
+              },
+              {
+                "id": "3",
+                "title": "Smart Classrooms",
+                "description": "Technology-enabled classrooms for an interactive learning experience.",
+                "icon": "classroom"
+              },
+              {
+                "id": "4",
+                "title": "Hostel",
+                "description": "Comfortable and secure accommodation with essential amenities.",
+                "icon": "hostel"
+              },
+              {
+                "id": "5",
+                "title": "Sports Facility",
+                "description": "Excellent grounds and indoor facilities for a variety of sports.",
+                "icon": "sports"
+              },
+              {
+                "id": "6",
+                "title": "Health Center",
+                "description": "On-campus medical care for the well-being of our students.",
+                "icon": "health"
+              },
+              {
+                "id": "7",
+                "title": "Cafeteria",
+                "description": "A clean and vibrant space with nutritious and diverse food options.",
+                "icon": "cafeteria"
+              },
+              {
+                "id": "8",
+                "title": "Student Club",
+                "description": "A platform to explore interests, build leadership skills, and stay engaged.",
+                "icon": "club"
+              }
+            ]
+          }
+        }
+      },
+      "Testimonial": {
+        "variants": {
+          "IvybridgeTestimonial1": {
+            "eyebrow": "Testimonials",
+            "titlePrefix": "What Our",
+            "titleAccent": "Students Say",
+            "description": "Real experiences from our students that reflect the quality of education and campus life.",
+            "items": [
+              {
+                "id": "1",
+                "name": "Ananya Sharma",
+                "role": "B.Tech Student",
+                "quote": "The learning environment here is exceptional. The faculty is supportive, and the programs are industry-relevant, which has really helped me grow.",
+                "image": "/images/ivy-student-1.png",
+                "rating": 4
+              },
+              {
+                "id": "2",
+                "name": "Rohit Mehta",
+                "role": "MBA Student",
+                "quote": "A great place for both academic and personal growth. The campus facilities, interactive classes, and exposure to real-world projects make it truly valuable.",
+                "image": "/images/ivy-student-2.png",
+                "rating": 4
+              },
+              {
+                "id": "3",
+                "name": "Pooja Verma",
+                "role": "B.Sc. Student",
+                "quote": "I truly appreciate the practical learning approach and the constant support from my mentors. It has been a very enriching and memorable journey.",
+                "image": "/images/ivy-student-3.png",
+                "rating": 4
+              },
+              {
+                "id": "4",
+                "name": "Arjun Nair",
+                "role": "B.Com Student",
+                "quote": "The teachers go the extra mile to make every concept clear. Workshops and guest lectures have given me real confidence for my career.",
+                "image": "/images/ivy-student-1.png",
+                "rating": 5
+              },
+              {
+                "id": "5",
+                "name": "Sneha Kapoor",
+                "role": "M.Sc. Student",
+                "quote": "Excellent labs and a very encouraging research culture. I always felt supported and challenged in the best possible way.",
+                "image": "/images/ivy-student-2.png",
+                "rating": 5
+              },
+              {
+                "id": "6",
+                "name": "Karan Malhotra",
+                "role": "BBA Student",
+                "quote": "From clubs to placements, the campus keeps you engaged. I have learned as much outside the classroom as I did inside it.",
+                "image": "/images/ivy-student-3.png",
+                "rating": 4
+              },
+              {
+                "id": "7",
+                "name": "Meera Iyer",
+                "role": "B.A. Student",
+                "quote": "A warm, inclusive community with outstanding mentors. Every day on campus feels like an opportunity to grow.",
+                "image": "/images/ivy-student-1.png",
+                "rating": 5
+              },
+              {
+                "id": "8",
+                "name": "Vikram Singh",
+                "role": "M.Tech Student",
+                "quote": "Industry-aligned projects and modern classrooms prepared me well for my internships. I would recommend it to anyone serious about learning.",
+                "image": "/images/ivy-student-2.png",
+                "rating": 4
+              },
+              {
+                "id": "9",
+                "name": "Isha Gupta",
+                "role": "B.Des Student",
+                "quote": "The creative freedom and the facilities here are wonderful. My mentors pushed me to think bigger and build a strong portfolio.",
+                "image": "/images/ivy-student-3.png",
+                "rating": 5
+              }
+            ],
+            "labels": {
+              "rating": "{rating} out of 5 stars",
+              "pages": "Testimonial pages",
+              "page": "Show testimonials page {page}"
+            }
+          }
+        }
+      },
+      "Gallery": {
+        "variants": {
+          "IvybridgeGallery1": {
+            "eyebrow": "Our Gallery",
+            "titlePrefix": "Campus Life in",
+            "titleAccent": "Pictures",
+            "description": "A glimpse of our vibrant campus, events, and student experiences.",
+            "photos": [
+              {
+                "id": "1",
+                "src": "/images/ivy-gallery-1.webp",
+                "alt": "Historic red-brick university building",
+                "featured": true
+              },
+              {
+                "id": "2",
+                "src": "/images/ivy-gallery-2.webp",
+                "alt": "Students walking together on campus",
+                "featured": false
+              },
+              {
+                "id": "3",
+                "src": "/images/ivy-gallery-3.webp",
+                "alt": "Student reading in the library",
+                "featured": false
+              },
+              {
+                "id": "4",
+                "src": "/images/ivy-gallery-4.webp",
+                "alt": "Students playing basketball",
+                "featured": false
+              },
+              {
+                "id": "5",
+                "src": "/images/ivy-gallery-5.webp",
+                "alt": "Students working with a microscope in the lab",
+                "featured": false
+              },
+              {
+                "id": "6",
+                "src": "/images/ivy-gallery-6.webp",
+                "alt": "Lecture hall during a seminar",
+                "featured": false
+              },
+              {
+                "id": "7",
+                "src": "/images/ivy-gallery-7.webp",
+                "alt": "Classical dance performance on stage",
+                "featured": false
+              }
+            ],
+            "labels": {
+              "openImage": "Open image: {alt}",
+              "dialog": "Gallery image viewer",
+              "close": "Close image viewer",
+              "previous": "Show previous image",
+              "next": "Show next image"
+            }
+          }
+        }
+      },
+      "Faqs": {
+        "variants": {
+          "IvybridgeFaqs1": {
+            "eyebrow": "FAQs",
+            "titlePrefix": "Frequently",
+            "titleMiddle": "Asked",
+            "titleAccent": "Questions",
+            "description": "Find answers to some of the most common questions about our university, programs, admissions, and campus life.",
+            "image": "/images/ivy-faq.webp",
+            "imageAlt": "Historic red-brick university building with a clock tower",
+            "items": [
+              {
+                "id": "1",
+                "question": "How can I apply for admission?",
+                "answer": "You can apply for admission through our official online application portal. Fill in your details, upload the required documents, and submit the form before the deadline."
+              },
+              {
+                "id": "2",
+                "question": "What are the eligibility criteria for UG and PG programs?",
+                "answer": "For undergraduate programs, candidates must have completed their higher secondary education with the minimum required marks. For postgraduate programs, a relevant bachelor's degree from a recognized university is required."
+              },
+              {
+                "id": "3",
+                "question": "Does the university offer scholarships?",
+                "answer": "Yes, we offer merit-based and need-based scholarships. Eligible students can apply for them along with their admission application."
+              },
+              {
+                "id": "4",
+                "question": "What facilities are available on campus?",
+                "answer": "Our campus includes a library, modern labs, smart classrooms, a hostel, sports facilities, a health center, a cafeteria and student clubs."
+              },
+              {
+                "id": "5",
+                "question": "Are there any placement opportunities?",
+                "answer": "Our dedicated placement cell organizes campus drives, internships, workshops and career counselling sessions, connecting students with leading recruiters."
+              },
+              {
+                "id": "6",
+                "question": "Can I change my program after admission?",
+                "answer": "Program changes are possible within the first semester, subject to seat availability, eligibility and approval from the academic committee."
+              }
+            ]
+          }
+        }
+      },
+      "Contact": {
+        "variants": {
+          "IvybridgeContact1": {
+            "eyebrow": "Admissions are open",
+            "titlePrefix": "Start Your Journey at",
+            "titleAccent": "IVYBRIDGE",
+            "description": "Have questions about admissions, courses, or campus life? Share your details and our counselling team will get in touch.",
+            "phone": "+1 0000000",
+            "phoneHref": "tel:+1 0000000",
+            "email": "info@xyz.com",
+            "emailHref": "mailto:info@xyz.com",
+            "phoneLabel": "Call us",
+            "emailLabel": "Email us",
+            "form": {
+              "eyebrow": "Send an enquiry",
+              "title": "How can we help?",
+              "fields": [
+                {
+                  "id": "1",
+                  "name": "name",
+                  "label": "Full Name",
+                  "type": "text",
+                  "placeholder": "Enter your name"
+                },
+                {
+                  "id": "2",
+                  "name": "phone",
+                  "label": "Phone Number",
+                  "type": "tel",
+                  "placeholder": "+10000000"
+                },
+                {
+                  "id": "3",
+                  "name": "email",
+                  "label": "Email Address",
+                  "type": "email",
+                  "placeholder": "you@example.com"
+                }
+              ],
+              "programLabel": "Program of Interest",
+              "programPlaceholder": "Select a program",
+              "programOptions": [
+                "Undergraduate",
+                "Graduate",
+                "Lifelong Learning"
+              ],
+              "messageLabel": "Message",
+              "messagePlaceholder": "Tell us what you would like to know",
+              "submitLabel": "Submit Enquiry",
+              "successTitle": "Thank you!",
+              "successMessage": "Your enquiry has been received. Our admissions team will contact you shortly.",
+              "sendAnotherLabel": "Send another enquiry",
+              "emailSubjectPrefix": "Admission enquiry",
+              "programFallback": "General"
+            }
+          }
+        }
+      },
+      "Footer": {
+        "variants": {
+          "IvybridgeFooter1": {
+            "description": "A premier institution committed to excellence in education, holistic development, and a future-ready learning experience.",
+            "socials": [
+              {
+                "id": "1",
+                "label": "Facebook",
+                "href": "https://www.facebook.com/YOUR_PAGE",
+                "icon": "facebook"
+              },
+              {
+                "id": "2",
+                "label": "Instagram",
+                "href": "https://www.instagram.com/YOUR_USERNAME/",
+                "icon": "instagram"
+              },
+              {
+                "id": "3",
+                "label": "YouTube",
+                "href": "https://www.youtube.com/@YOUR_CHANNEL",
+                "icon": "youtube"
+              },
+              {
+                "id": "4",
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/in/YOUR_PROFILE/",
+                "icon": "linkedin"
+              }
+            ],
+            "quickLinksTitle": "Quick Links",
+            "linksLeft": [
+              {
+                "id": "1",
+                "label": "Home",
+                "href": "#home"
+              },
+              {
+                "id": "2",
+                "label": "About Us",
+                "href": "#about"
+              },
+              {
+                "id": "3",
+                "label": "Academics",
+                "href": "#academics"
+              },
+              {
+                "id": "4",
+                "label": "Facilities",
+                "href": "#facilities"
+              }
+            ],
+            "linksRight": [
+              {
+                "id": "1",
+                "label": "Our Programs",
+                "href": "#academics"
+              },
+              {
+                "id": "2",
+                "label": "Testimonials",
+                "href": "#testimonials"
+              },
+              {
+                "id": "3",
+                "label": "Gallery",
+                "href": "#gallery"
+              },
+              {
+                "id": "4",
+                "label": "FAQs",
+                "href": "#faqs"
+              },
+              {
+                "id": "5",
+                "label": "Contact Us",
+                "href": "#contact"
+              }
+            ],
+            "contactTitle": "Contact Info",
+            "contacts": [
+              {
+                "id": "1",
+                "href": "",
+                "lines": [
+                  "123, Knowledge Park USA"
+                ],
+                "icon": "location"
+              },
+              {
+                "id": "2",
+                "href": "tel:+1 0000000",
+                "lines": [
+                  "+10000000"
+                ],
+                "icon": "phone"
+              },
+              {
+                "id": "3",
+                "href": "mailto:info@xyz.com",
+                "lines": [
+                  "info@xyz.com"
+                ],
+                "icon": "email"
+              }
+            ],
+            "copyright": "© 2026 IVYBRIDGE. All Rights Reserved. Powered by Lestow.",
+            "logo": {
+              "src": "/images/logo.png",
+              "alt": "IvyBridge - Education / School / University"
+            }
+          }
+        }
+      }
+    }
+  }
+}

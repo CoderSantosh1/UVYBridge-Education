@@ -1,11 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import categoryData from "@/data";
+import { site } from "@/data";
+import type { IvybridgeContactData } from "@/data";
 
 export default function IvyContact() {
   const [submitted, setSubmitted] = useState(false);
-  const { contact } = categoryData;
+  const contact: IvybridgeContactData = site.contact;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,7 +81,7 @@ export default function IvyContact() {
               </div>
               <div className="ivy-stagger grid gap-5 sm:grid-cols-2">
                 {contact.form.fields.map((field, index) => (
-                  <label key={field.name} className={index === 2 ? "sm:col-span-2" : ""}>
+                  <label key={field.id} className={index === 2 ? "sm:col-span-2" : ""}>
                     <span className="mb-2 block text-[14px] font-bold text-[#30282a]">{field.label}</span>
                     <input name={field.name} type={field.type} required placeholder={field.placeholder} className="h-[52px] w-full rounded-[8px] border border-[#d9cfd1] px-4 text-[15px] outline-none transition placeholder:text-[#aaa2a3] focus:border-[#7a0d1c] focus:ring-3 focus:ring-[#7a0d1c]/10" />
                   </label>

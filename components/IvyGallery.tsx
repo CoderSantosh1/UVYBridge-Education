@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import categoryData from "@/data";
+import { site } from "@/data";
+import type { IvybridgeGalleryData } from "@/data";
 
-const photos = categoryData.gallery.photos;
+const gallery: IvybridgeGalleryData = site.gallery;
+const photos = gallery.photos;
 
 function GalleryIcon() {
   return (
@@ -28,7 +30,6 @@ function GalleryIcon() {
 
 export default function IvyGallery() {
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
-  const { gallery, common } = categoryData;
 
   useEffect(() => {
     if (activePhoto === null) return;
@@ -98,12 +99,12 @@ export default function IvyGallery() {
 
         {/* Mosaic: 1 big photo + 6 small ones */}
         <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:aspect-[3.45/1] lg:grid-cols-4 lg:grid-rows-2 lg:gap-[0.8vw]">
-          {photos.map((photo) => (
+          {photos.map((photo, index) => (
             <button
-              key={photo.src}
+              key={photo.id}
               type="button"
-              onClick={() => setActivePhoto(photos.indexOf(photo))}
-              aria-label={common.accessibility.galleryImageLabel.replace("{alt}", photo.alt)}
+              onClick={() => setActivePhoto(index)}
+              aria-label={gallery.labels.openImage.replace("{alt}", photo.alt)}
               data-reveal="zoom"
               className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#f1ecec] text-left focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#e0a526] ${
                 photo.featured
@@ -138,7 +139,7 @@ export default function IvyGallery() {
             className="ivy-lightbox-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
             role="dialog"
             aria-modal="true"
-            aria-label={common.accessibility.galleryDialogLabel}
+            aria-label={gallery.labels.dialog}
             onClick={(event) => {
               if (event.target === event.currentTarget) setActivePhoto(null);
             }}
@@ -146,7 +147,7 @@ export default function IvyGallery() {
           <button
             type="button"
             onClick={() => setActivePhoto(null)}
-            aria-label={common.accessibility.closeGallery}
+            aria-label={gallery.labels.close}
             className="absolute right-4 top-4 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0a526] sm:right-7 sm:top-7"
           >
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden="true">
@@ -157,7 +158,7 @@ export default function IvyGallery() {
           <button
             type="button"
             onClick={showPrevious}
-            aria-label={common.accessibility.previousImage}
+            aria-label={gallery.labels.previous}
             className="absolute bottom-4 left-4 top-auto z-10 grid h-12 w-12 translate-y-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0a526] sm:bottom-auto sm:left-7 sm:top-1/2 sm:h-14 sm:w-14 sm:-translate-y-1/2"
           >
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden="true">
@@ -186,7 +187,7 @@ export default function IvyGallery() {
           <button
             type="button"
             onClick={showNext}
-            aria-label={common.accessibility.nextImage}
+            aria-label={gallery.labels.next}
             className="absolute bottom-4 right-4 top-auto z-10 grid h-12 w-12 translate-y-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0a526] sm:bottom-auto sm:right-7 sm:top-1/2 sm:h-14 sm:w-14 sm:-translate-y-1/2"
           >
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden="true">

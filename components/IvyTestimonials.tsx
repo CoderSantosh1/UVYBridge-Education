@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import categoryData from "@/data";
+import { site } from "@/data";
+import type { IvybridgeTestimonialData } from "@/data";
 
 const PER_PAGE = 3;
 const AUTOPLAY_MS = 5000;
@@ -60,7 +61,7 @@ export default function IvyTestimonials() {
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const { testimonials, common } = categoryData;
+  const testimonials: IvybridgeTestimonialData = site.testimonial;
   const pages = Array.from(
     { length: Math.ceil(testimonials.items.length / PER_PAGE) },
     (_, i) => testimonials.items.slice(i * PER_PAGE, i * PER_PAGE + PER_PAGE),
@@ -132,14 +133,14 @@ export default function IvyTestimonials() {
         >
           {pages[page]?.map((t) => (
             <article
-              key={t.name}
+              key={t.id}
               data-reveal="up"
               className="group relative flex h-full flex-col rounded-[10px] border border-[#b5485a] bg-white px-6 pb-8 pt-6 shadow-[0_8px_24px_rgba(122,13,28,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(122,13,28,0.12)] lg:px-[1.9vw] lg:pt-[1.5vw]"
             >
               <div className="flex items-start justify-between">
                 <Stars
                   rating={t.rating}
-                  label={common.accessibility.ratingLabel.replace("{rating}", String(t.rating))}
+                  label={testimonials.labels.rating.replace("{rating}", String(t.rating))}
                 />
                 <span className="transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
                   <QuoteMark />
@@ -183,14 +184,14 @@ export default function IvyTestimonials() {
         </div>
 
         {/* Dots */}
-        <div className="mt-8 flex items-center justify-center gap-2.5"         role="tablist" aria-label={common.accessibility.testimonialPages}>
+        <div className="mt-8 flex items-center justify-center gap-2.5"         role="tablist" aria-label={testimonials.labels.pages}>
           {pages.map((_, i) => (
             <button
               key={i}
               type="button"
               role="tab"
               aria-selected={i === page}
-              aria-label={common.accessibility.testimonialPageLabel.replace("{page}", String(i + 1))}
+              aria-label={testimonials.labels.page.replace("{page}", String(i + 1))}
               onClick={() => setPage(i)}
               className={`relative h-[11px] overflow-hidden rounded-full transition-all duration-300 ${
                 i === page ? "w-[36px] bg-[#e7c9ce]" : "w-[11px] bg-[#d9d9de] hover:bg-[#b9b9c0]"

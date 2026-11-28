@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import categoryData from "@/data";
-import type { AboutHighlightIcon } from "@/types/category";
+import { site } from "@/data";
+import type { IvybridgeAboutData } from "@/data";
+import type { AboutHighlightIcon } from "@/types/ivybridge";
 
 const iconProps = {
   viewBox: "0 0 48 48",
@@ -51,7 +52,7 @@ function CapIcon() {
 }
 
 export default function IvyAbout() {
-  const { about } = categoryData;
+  const about: IvybridgeAboutData = site.about;
 
   return (
     <section
@@ -63,7 +64,7 @@ export default function IvyAbout() {
         <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:gap-[2.2vw]">
           {about.images.map((image, index) => (
           <div
-            key={image.src}
+            key={image.id}
             data-reveal="zoom"
             className={`group relative aspect-[3/5] w-full overflow-hidden ${
               index === 0 ? "mt-3 lg:mt-[0.8vw]" : "lg:-mt-[0.8vw]"
@@ -104,11 +105,11 @@ export default function IvyAbout() {
           <div className="ivy-stagger mt-8 grid w-full max-w-[640px] gap-4 sm:grid-cols-2 sm:gap-[1.6vw]">
             {about.highlights.map((h) => (
               <div
-                key={h.titleLines.join(" ")}
+                key={h.id}
                 className="group flex items-center gap-5 border border-[#a8283a] bg-[#fdf1ee] px-6 py-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(122,13,28,0.14)] sm:px-7 sm:py-6"
               >
                 <span className="transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                  {highlightIcons[h.icon]}
+                  {highlightIcons[h.icon as AboutHighlightIcon]}
                 </span>
                 <span aria-hidden="true" className="h-[42px] w-[3px] shrink-0 bg-[#e0a526]" />
                 <p className="text-[22px] font-bold leading-[1.2] text-[#7a0d1c] sm:text-[18px]">

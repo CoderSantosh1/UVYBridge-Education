@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import categoryData from "@/data";
-import type { ContactIcon, SocialIcon } from "@/types/category";
+import { site } from "@/data";
+import type { IvybridgeFooterData } from "@/data";
+import type { ContactIcon, SocialIcon } from "@/types/ivybridge";
 
 const socialIcons: Record<SocialIcon, ReactNode> = {
   facebook: (
@@ -76,7 +77,7 @@ function FooterLink({ label, href }: { label: string; href: string }) {
 }
 
 export default function IvyFooter() {
-  const { footer, common } = categoryData;
+  const footer: IvybridgeFooterData = site.footer;
 
   return (
     <footer className="bg-[#fdfdfd] text-[#1e1a1c]">
@@ -84,10 +85,10 @@ export default function IvyFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr_0.9fr] lg:gap-0">
           {/* Brand */}
           <div data-reveal="up" className="lg:pr-[3vw]">
-            <Link href="#home" aria-label={common.accessibility.brandLabel} className="inline-block">
+            <Link href="#home" aria-label={footer.logo.alt} className="inline-block">
               <Image
-                src={common.site.logo}
-                alt={common.accessibility.brandLabel}
+                src={footer.logo.src}
+                alt={footer.logo.alt}
                 width={420}
                 height={110}
                 className="h-[78px] w-auto sm:h-[90px]"
@@ -101,12 +102,12 @@ export default function IvyFooter() {
             <div className="ivy-stagger mt-6 flex items-center gap-4">
               {footer.socials.map((s) => (
                 <a
-                  key={s.label}
+                  key={s.id}
                   href={s.href}
                   aria-label={s.label}
                   className="grid h-[44px] w-[44px] place-items-center rounded-full border border-[#7a0d1c] text-[#7a0d1c] transition duration-300 hover:-translate-y-1 hover:bg-[#7a0d1c] hover:text-white hover:shadow-[0_8px_18px_rgba(122,13,28,0.25)]"
                 >
-                  {socialIcons[s.icon]}
+                  {socialIcons[s.icon as SocialIcon]}
                 </a>
               ))}
             </div>
@@ -118,12 +119,12 @@ export default function IvyFooter() {
             <div className="mt-6 grid grid-cols-2 gap-x-6">
               <ul className="space-y-[18px]">
                 {footer.linksLeft.map((l) => (
-                  <FooterLink key={l.label} {...l} />
+                  <FooterLink key={l.id} label={l.label} href={l.href} />
                 ))}
               </ul>
               <ul className="space-y-[14px]">
                 {footer.linksRight.map((l) => (
-                  <FooterLink key={l.label} {...l} />
+                  <FooterLink key={l.id} label={l.label} href={l.href} />
                 ))}
               </ul>
             </div>
@@ -144,9 +145,9 @@ export default function IvyFooter() {
                   </span>
                 );
                 return (
-                  <li key={c.lines[0]} className="flex items-center gap-5 text-[#7a0d1c]">
+                  <li key={c.id} className="flex items-center gap-5 text-[#7a0d1c]">
                     <span className="grid w-[30px] shrink-0 place-items-center">
-                      {contactIcons[c.icon]}
+                      {contactIcons[c.icon as ContactIcon]}
                     </span>
                     {c.href ? (
                       <a href={c.href} className="transition-opacity hover:opacity-75">

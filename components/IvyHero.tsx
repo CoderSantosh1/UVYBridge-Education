@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import categoryData from "@/data";
+import { site } from "@/data";
+import type { IvybridgeHeroData } from "@/data";
 
 const iconCls = "h-[38px] w-[38px] shrink-0 text-[#f2b632]";
 
@@ -43,7 +44,7 @@ function RibbonIcon() {
 }
 
 export default function IvyHero() {
-  const { hero } = categoryData;
+  const hero: IvybridgeHeroData = site.hero;
 
   return (
     <section
@@ -85,7 +86,7 @@ export default function IvyHero() {
         <div data-reveal="right" data-reveal-delay="350" className="flex pt-[20px] lg:h-full lg:items-end lg:justify-end">
           <div className="ivy-stagger w-full max-w-[420px] mb-[35px] border-l border-white/60 pl-6 sm:pl-8 lg:mr-[-0.5vw]">
             {hero.programs.map((p, i) => (
-              <div key={p.title}>
+              <div key={p.id}>
                 {i > 0 && (
                   <span
                     aria-hidden="true"

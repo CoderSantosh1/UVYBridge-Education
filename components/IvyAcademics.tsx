@@ -1,6 +1,7 @@
 import Link from "next/link";
-import categoryData from "@/data";
-import type { AcademicIcon } from "@/types/category";
+import { site } from "@/data";
+import type { IvybridgeAcademicsData } from "@/data";
+import type { AcademicIcon } from "@/types/ivybridge";
 
 const strokeProps = {
   fill: "none",
@@ -86,7 +87,7 @@ function ProgramIcon({ name }: { name: AcademicIcon }) {
 }
 
 export default function IvyAcademics() {
-  const { academics } = categoryData;
+  const academics: IvybridgeAcademicsData = site.academics;
 
   return (
     <section
@@ -121,7 +122,7 @@ export default function IvyAcademics() {
             const f = col.featured;
             return (
               <article
-                key={col.title}
+                key={col.id}
                 data-reveal="up"
                 className={`group relative flex flex-col transition-shadow duration-300 hover:shadow-[0_22px_44px_rgba(90,10,25,0.2)] px-5 pb-8 pt-[1.6vw] shadow-[0_14px_34px_rgba(90,10,25,0.12)] sm:px-6 lg:px-[1.6vw] ${
                   f
@@ -133,11 +134,11 @@ export default function IvyAcademics() {
                 <div className="flex min-w-0 items-center gap-3 sm:gap-5">
                   {f ? (
                     <span className="grid h-14 w-14 shrink-0 place-items-center transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
-                      <ProgramIcon name={col.icon} />
+                      <ProgramIcon name={col.icon as AcademicIcon} />
                     </span>
                   ) : (
                     <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[14px] bg-[#fdeceb] text-[#7a0d1c] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 sm:h-20 sm:w-20">
-                      <ProgramIcon name={col.icon} />
+                      <ProgramIcon name={col.icon as AcademicIcon} />
                     </span>
                   )}
                   <span aria-hidden="true" className="ivy-line ivy-line-y h-12 w-[3px] shrink-0 bg-[#e0a526] sm:h-16" />

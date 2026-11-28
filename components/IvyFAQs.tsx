@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import categoryData from "@/data";
+import { site } from "@/data";
+import type { IvybridgeFaqsData } from "@/data";
 
 function SpeechQuestionIcon() {
   return (
@@ -60,7 +61,7 @@ function Watermark() {
 
 export default function IvyFAQs() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const { faqs } = categoryData;
+  const faqs: IvybridgeFaqsData = site.faqs;
 
   return (
     <section
@@ -110,7 +111,7 @@ export default function IvyFAQs() {
             const isOpen = openIndex === i;
             return (
               <div
-                key={faq.question}
+                key={faq.id}
                 className={`overflow-hidden rounded-[8px] transition-shadow duration-300 ${
                   isOpen
                     ? "bg-[#f1f1f2] shadow-[0_4px_14px_rgba(0,0,0,0.08)]"
