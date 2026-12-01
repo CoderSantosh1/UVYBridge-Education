@@ -129,14 +129,12 @@ export default function IvyTestimonials() {
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
           aria-live={playing ? "off" : "polite"}
-          className="mt-9 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[2.2vw]"
-        >
+          className="mt-9 flex w-full flex-nowrap gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible lg:gap-[2.2vw] lg:pb-0"      >
           {pages[page]?.map((t) => (
             <article
               key={t.id}
               data-reveal="up"
-              className="group relative flex h-full flex-col rounded-[10px] border border-[#b5485a] bg-white px-6 pb-8 pt-6 shadow-[0_8px_24px_rgba(122,13,28,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(122,13,28,0.12)] lg:px-[1.9vw] lg:pt-[1.5vw]"
-            >
+                className="group relative flex h-full w-full min-w-0 basis-full flex-none snap-center flex-col rounded-[10px] border border-[#b5485a] bg-white px-6 pb-8 pt-6 shadow-[0_8px_24px_rgba(122,13,28,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(122,13,28,0.12)] lg:w-auto lg:min-w-0 lg:basis-auto lg:px-[1.9vw] lg:pt-[1.5vw]"  >
               <div className="flex items-start justify-between">
                 <Stars
                   rating={t.rating}
